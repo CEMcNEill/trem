@@ -1,0 +1,16 @@
+services:
+  trem-cloud:
+    build: .
+    # or, once published:  image: ghcr.io/<you>/trem-cloud
+    restart: unless-stopped
+    ports:
+      - "8787:8787"          # remove if only exposing via `tailscale serve`
+    volumes:
+      - ./data:/data
+    environment:
+      ADMIN_SECRET: ${ADMIN_SECRET:?set in .env}
+      # TOKEN_SECRET: auto-generated and persisted in /data if unset
+      # INVITE_CODE: ""
+      # GOOGLE_CLIENT_ID: ""
+      # GOOGLE_CLIENT_SECRET: ""
+      # TRUST_TAILSCALE: "1"   # ONLY behind `tailscale serve`

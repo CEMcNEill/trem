@@ -1,0 +1,21 @@
+# fly launch --no-deploy ; fly volumes create trem_data -s 10 ; fly deploy
+app = "trem-cloud"
+primary_region = "iad"
+
+[build]
+
+[env]
+  DATA_DIR = "/data"
+  PORT = "8787"
+
+[[mounts]]
+  source = "trem_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "suspend"
+  min_machines_running = 0
+
+# secrets:  fly secrets set ADMIN_SECRET=... TOKEN_SECRET=... GOOGLE_CLIENT_SECRET=...

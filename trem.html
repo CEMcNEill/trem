@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trem — a cozy screen recorder</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108.0 75.36'><path d='M4.09,71.18C4.47,70.53 7.39,67.1 9.77,64.5C12.59,61.42 16.99,57.41 20.21,54.99C21.67,53.88 25.0,51.69 26.27,50.99C34.97,46.2 43.07,44.34 54.34,44.52C56.53,44.56 58.32,44.57 58.32,44.56C58.32,44.54 57.73,43.35 57.02,41.92C53.63,35.15 52.16,30.1 51.94,24.49C51.62,16.23 54.73,9.87 60.81,6.33C62.23,5.5 64.48,4.64 66.28,4.23C67.01,4.07 68.04,4.0 69.86,4.0C72.7,4.01 73.52,4.16 75.86,5.1C77.68,5.83 79.07,6.85 81.46,9.17C82.63,10.31 83.7,11.32 83.84,11.42C84.23,11.7 85.03,11.88 87.53,12.28C91.42,12.9 100.09,14.38 101.68,14.69C102.51,14.85 103.35,15.09 103.55,15.22C104.0,15.51 103.95,16.02 103.43,16.27C103.23,16.37 101.52,16.84 99.64,17.32C97.76,17.8 93.98,18.76 91.25,19.45C88.52,20.15 85.76,20.84 85.12,21.0C83.29,21.44 82.28,21.88 78.11,24.08C74.93,25.76 73.68,26.6 73.05,27.46C72.65,28.0 72.61,28.15 72.66,28.89C72.71,29.52 72.85,29.92 73.23,30.53C73.95,31.69 77.59,36.63 79.7,39.31C83.66,44.35 85.85,50.56 85.83,56.76C85.81,61.91 84.38,66.54 81.51,70.74L81.09,71.36L78.1,71.36C75.29,71.36 74.76,71.29 75.32,70.97C75.67,70.78 77.28,68.79 78.06,67.59C78.7,66.61 79.7,64.67 80.1,63.63C80.5,62.62 81.11,59.7 81.25,58.2C81.56,54.89 80.73,50.44 79.26,47.52L78.91,46.83L71.46,46.83C66.68,46.83 64.02,46.88 64.02,46.97C64.02,47.05 64.27,47.53 64.58,48.04C66.48,51.15 67.34,54.98 66.96,58.76C66.76,60.8 66.55,61.69 65.77,63.68C64.73,66.33 62.66,69.03 60.39,70.69L59.46,71.36L31.72,71.36C9.57,71.36 4.0,71.33 4.09,71.18ZM49.05,65.47C52.43,64.47 55.33,61.97 57.47,58.22C58.08,57.15 59.16,54.29 59.4,53.1C59.68,51.72 59.94,49.46 59.84,49.29C59.73,49.12 50.64,49.14 48.17,49.32C38.9,50.0 30.56,53.17 23.22,58.79C22.42,59.4 21.6,60.03 21.39,60.19C20.72,60.69 17.25,63.85 16.26,64.86L15.31,65.82L31.74,65.78C46.99,65.74 48.23,65.71 49.05,65.47ZM63.29,37.71C64.69,37.51 67.09,37.18 68.62,36.97C70.14,36.77 71.47,36.57 71.57,36.53C71.69,36.49 71.37,35.91 70.68,34.9C70.09,34.03 69.47,33.06 69.31,32.74L69.01,32.15L63.56,31.67C60.56,31.4 57.95,31.16 57.77,31.12C57.58,31.08 57.44,31.12 57.44,31.22C57.44,31.54 58.49,34.34 59.31,36.21C59.98,37.73 60.18,38.07 60.43,38.07C60.59,38.07 61.88,37.91 63.29,37.71ZM73.88,15.51C74.6,15.09 74.9,14.49 74.89,13.49C74.85,11.3 71.85,10.53 70.78,12.44C69.58,14.56 71.78,16.74 73.88,15.51Z' fill='%233A2C1C' fill-rule='evenodd'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E3D4B4; --paper-2:#D8C6A2;
+    --card:#EADEC4; --card-2:#E0D2B2;
+    --frame:#7A5E3A; --frame-d:#5E482C; --frame-l:#9C7A48;
+    --ink:#43372A; --muted:#8A7857;
+    --espresso:#382A1B; --chalk:#EBDFC3;
+    --rust:#B0623C; --rust-d:#8F4C2C;
+    --olive:#8C8557; --olive-d:#6C6640; --ochre:#C29A55;
+    --lo:#8C8557; --mid:#C29A55; --clip:#B0623C;
+    --seg-off:#D8C6A0; --focus:#8F6B3C;
+    --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+    --sans:"Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --hand:"Caveat","Segoe Print", ui-rounded, cursive;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; }
+  body{
+    background:
+      radial-gradient(1000px 600px at 12% -8%, rgba(120,92,52,.10), transparent 55%),
+      radial-gradient(820px 560px at 108% 112%, rgba(90,60,30,.12), transparent 55%),
+      var(--paper);
+    color:var(--ink); font-family:var(--sans);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .scene{
+    position:relative; width:100%; max-width:560px;
+    background:linear-gradient(180deg, var(--card) 0%, var(--card-2) 100%);
+    border:1px solid rgba(94,72,44,.35); border-radius:22px;
+    box-shadow:0 30px 60px -28px rgba(56,42,27,.5), inset 0 1px 0 rgba(255,248,230,.5);
+    overflow:hidden;
+  }
+  .scene::before{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size:180px; opacity:.06; mix-blend-mode:multiply; }
+  .scene::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(125% 105% at 50% 38%, transparent 52%, rgba(56,42,27,.30) 100%);
+    box-shadow:inset 0 0 0 1px rgba(120,92,52,.25); border-radius:22px; }
+
+  .sprig{ position:absolute; top:-14px; left:-12px; width:198px; height:auto; pointer-events:none; opacity:1; z-index:3; }
+
+  header{ position:relative; z-index:4; display:flex; align-items:center; justify-content:center; padding:18px 22px 16px; }
+  .brand{ display:flex; align-items:center; gap:12px; font-family:var(--serif); font-weight:600; font-size:26px; letter-spacing:.005em; color:var(--ink); }
+  .brand .mark{ width:60px; height:auto; display:block; }
+
+  .stage{ padding:6px 24px 4px; position:relative; z-index:2; }
+
+  .board{
+    background:radial-gradient(130% 150% at 30% 18%, #4a3722 0%, var(--espresso) 72%);
+    border-radius:14px; padding:20px 18px 22px;
+    box-shadow:0 0 0 7px var(--frame), 0 0 0 8px var(--frame-d),
+      0 12px 26px -12px rgba(40,28,16,.7), inset 0 2px 10px rgba(0,0,0,.42);
+    text-align:center;
+  }
+  .timecode{ font-family:var(--serif); font-weight:600; font-size:clamp(48px, 15vw, 66px); line-height:1;
+    color:var(--chalk); font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1;
+    letter-spacing:.005em; text-shadow:0 1px 0 rgba(255,255,255,.08); }
+  .board .cap{ font-family:var(--hand); font-size:20px; color:#b8a67f; margin-top:3px; }
+  .timecode.tick{ animation:tickIn .5s ease-out; }
+  @keyframes tickIn{ 0%{ opacity:.25; transform:scale(1.06); } 100%{ opacity:1; transform:scale(1); } }
+  body[data-state="countdown"] .rec .core{ animation:breathe 1s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(.92); } }
+
+  .meters{ margin:20px 4px 4px; display:flex; flex-direction:column; gap:12px; }
+  .meter{ display:flex; align-items:center; gap:14px; }
+  .tog{ flex:0 0 auto; min-width:84px; text-align:center; font-family:var(--sans); font-weight:800; font-size:12.5px;
+    color:var(--frame-d); background:var(--card); border:1.5px solid var(--frame-l); border-radius:9px;
+    padding:8px 12px; cursor:pointer; box-shadow:0 2px 0 rgba(94,72,44,.2);
+    transition:transform .08s, background .15s, color .15s, border-color .15s; }
+  .tog:active{ transform:translateY(1px); box-shadow:0 1px 0 rgba(94,72,44,.2); }
+  .tog[aria-pressed="true"]{ color:#3f3a18; background:#E3DBB4; border-color:var(--olive); }
+  .tog[aria-pressed="false"]{ opacity:.72; text-decoration:line-through; text-decoration-color:rgba(138,120,87,.6); }
+  .tog:focus-visible{ outline:2.5px solid var(--focus); outline-offset:3px; }
+
+  .bar{ flex:1; display:flex; gap:3px; height:16px; align-items:stretch; opacity:.4; }
+  .meter.live .bar{ opacity:1; }
+  .seg{ flex:1; border-radius:3px; background:var(--seg-off); box-shadow:inset 0 0 0 1px rgba(94,72,44,.1); transition:background .06s linear; }
+
+  .hint{ font-family:var(--hand); font-size:20px; color:var(--muted); text-align:center; line-height:1.35; margin:16px 8px 2px; min-height:26px; }
+  .hint b{ color:var(--frame-d); font-weight:700; }
+  .hint a{ color:var(--rust-d); }
+
+  .controls{ position:relative; z-index:2; padding:12px 24px 22px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+  .deck{ display:flex; align-items:flex-end; justify-content:center; gap:20px; flex-wrap:wrap; width:100%; }
+  .mascot{ width:188px; max-width:52vw; flex:0 0 auto; }
+  .mascot svg{ width:100%; height:auto; display:block; filter:drop-shadow(0 10px 12px rgba(56,42,27,.22)); }
+
+  .rec-wrap{ display:flex; flex-direction:column; align-items:center; gap:9px; padding-bottom:4px; }
+  .rec{
+    position:relative; width:106px; height:106px; border-radius:50%; border:none; cursor:pointer;
+    display:grid; place-items:center;
+    background:radial-gradient(circle at 50% 30%, #dcb87f 0%, #b48c54 38%, #8a6636 72%, #6b4d27 100%);
+    box-shadow:0 14px 24px -10px rgba(70,45,20,.7), inset 0 2px 0 rgba(255,242,214,.4), inset 0 -9px 15px rgba(70,45,20,.4);
+    transition:transform .1s ease, filter .15s;
+  }
+  .rec::before{ content:""; position:absolute; width:80px; height:80px; border-radius:50%;
+    background:radial-gradient(circle at 50% 34%, #f2e8d1 0%, #e4d4b2 100%);
+    box-shadow:inset 0 3px 7px rgba(70,45,20,.5), inset 0 -2px 3px rgba(255,248,230,.7), 0 1px 0 rgba(255,248,230,.4); }
+  .rec .core{ position:relative; width:46px; height:46px; border-radius:50%;
+    background:radial-gradient(circle at 38% 30%, #dc8659 0%, var(--rust) 46%, var(--rust-d) 100%);
+    box-shadow:0 3px 6px rgba(90,40,20,.5), inset 0 2px 3px rgba(255,222,192,.6), inset 0 -3px 6px rgba(90,40,20,.55);
+    transition:all .2s ease; }
+  body[data-state="recording"] .rec .core, body[data-state="paused"] .rec .core{ width:30px; height:30px; border-radius:8px; }
+  .rec::after{ content:""; position:absolute; width:106px; height:106px; border-radius:50%; pointer-events:none; box-shadow:0 0 0 0 rgba(176,98,60,0); }
+  body[data-state="recording"] .rec::after{ animation:halo 1.7s ease-out infinite; }
+  @keyframes halo{ 0%{ box-shadow:0 0 0 0 rgba(176,98,60,.5);} 100%{ box-shadow:0 0 0 22px rgba(176,98,60,0);} }
+  .rec:hover{ filter:brightness(1.03); }
+  .rec:active{ transform:translateY(2px) scale(.985); }
+  .rec:focus-visible{ outline:3px solid var(--focus); outline-offset:5px; }
+  .rec-label{ font-family:var(--hand); font-weight:700; font-size:22px; color:var(--frame-d); }
+
+  .row{ display:flex; gap:10px; }
+  .btn{ font-family:var(--sans); font-weight:800; font-size:12.5px; letter-spacing:.03em; color:#f3e9d2;
+    background:linear-gradient(180deg, var(--frame-l), var(--frame)); border:none; border-bottom:3px solid var(--frame-d);
+    border-radius:11px; padding:11px 18px; cursor:pointer; transition:transform .08s, filter .15s; }
+  .btn:hover{ filter:brightness(1.05); }
+  .btn:active{ transform:translateY(2px); border-bottom-width:1px; }
+  .btn:focus-visible{ outline:2.5px solid var(--focus); outline-offset:2px; }
+  .btn.primary{ background:linear-gradient(180deg, #cba85c, #9f7f3c); border-bottom-color:#6b5424; color:#2a2109; }
+  .btn[hidden]{ display:none; }
+
+  .result{ position:relative; z-index:2; padding:0 24px 22px; }
+  .result[hidden]{ display:none; }
+  video{ width:100%; border-radius:10px; border:5px solid var(--card); outline:1px solid rgba(94,72,44,.4);
+    background:#000; display:block; box-shadow:0 10px 24px -12px rgba(56,42,27,.55); }
+  .result .row{ margin-top:14px; justify-content:center; }
+  .share{ margin-top:14px; display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .share [hidden]{ display:none !important; }
+  .share input{ font-family:var(--sans); font-size:13px; color:var(--ink); background:#F2EAD2;
+    border:1.5px solid var(--frame-l); border-radius:9px; padding:10px 12px; min-width:0; }
+  .share input::placeholder{ color:var(--muted); }
+  .share input:focus-visible{ outline:2.5px solid var(--focus); outline-offset:2px; }
+  .share-setup, .share-row, .share-done{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; width:100%; }
+  .share-setup input{ flex:1 1 220px; max-width:320px; }
+  #share-pw{ width:190px; }
+  #share-link{ flex:1 1 260px; max-width:380px; font-family:ui-monospace, Menlo, Consolas, monospace; font-size:12px; }
+  .share-progress{ display:flex; align-items:center; gap:12px; width:min(420px, 100%); }
+  .share-bar{ flex:1; height:12px; border-radius:999px; background:var(--seg-off);
+    box-shadow:inset 0 1px 3px rgba(94,72,44,.3); overflow:hidden; }
+  #share-fill{ height:100%; width:0%; border-radius:999px;
+    background:linear-gradient(180deg, #cba85c, #9f7f3c); transition:width .2s ease; }
+  #share-pct{ font-family:var(--sans); font-weight:700; font-size:12px; color:var(--frame-d); min-width:38px; }
+  .share-note{ font-family:var(--hand); font-size:18px; color:var(--muted); min-height:22px; text-align:center; }
+  .share-note.err{ color:var(--rust-d); }
+  .cloud{ position:relative; z-index:2; padding:0 24px 18px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .cloud [hidden]{ display:none !important; }
+  .cloud-toggle{ font-family:var(--hand); font-size:19px; color:var(--muted); background:none; border:none; cursor:pointer; padding:4px 10px; }
+  .cloud-toggle:hover{ color:var(--frame-d); }
+  .cloud-toggle:focus-visible{ outline:2.5px solid var(--focus); outline-offset:2px; border-radius:6px; }
+  .cloud-panel{ width:100%; display:flex; flex-direction:column; gap:12px; align-items:center;
+    background:rgba(255,248,230,.4); border:1px solid rgba(94,72,44,.25); border-radius:14px; padding:16px; }
+  .cloud-auth, .cloud-me, .cloud-confirm{ display:flex; flex-direction:column; gap:10px; align-items:center; width:100%; }
+  .cloud-auth input, .cloud-confirm input{ font-family:var(--sans); font-size:13px; color:var(--ink); background:#F2EAD2;
+    border:1.5px solid var(--frame-l); border-radius:9px; padding:10px 12px; width:min(340px, 100%); }
+  .cloud-auth input:focus-visible, .cloud-confirm input:focus-visible{ outline:2.5px solid var(--focus); outline-offset:2px; }
+  .cloud-who{ font-family:var(--sans); font-weight:700; font-size:13px; color:var(--frame-d); }
+  .cloud-list{ width:100%; display:flex; flex-direction:column; gap:8px; }
+  .vid{ display:flex; align-items:center; gap:10px; background:#F2EAD2; border:1px solid rgba(94,72,44,.25);
+    border-radius:10px; padding:9px 12px; }
+  .vid .vname{ font-family:var(--sans); font-size:13px; font-weight:600; color:var(--ink); flex:1; min-width:0;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .vid .vmeta{ font-family:var(--sans); font-size:11.5px; color:var(--muted); white-space:nowrap; }
+  .vid button{ font-family:var(--sans); font-weight:700; font-size:11.5px; color:var(--frame-d); background:none;
+    border:1.5px solid var(--frame-l); border-radius:7px; padding:5px 10px; cursor:pointer; }
+  .vid button:hover{ background:rgba(156,122,72,.12); }
+  .btn.danger{ background:linear-gradient(180deg, #c96f4a, var(--rust)); border-bottom-color:var(--rust-d); }
+  .cloud-note{ font-family:var(--hand); font-size:18px; color:var(--muted); min-height:22px; text-align:center; }
+  .cloud-note.err{ color:var(--rust-d); }
+  .btn.google{ display:inline-flex; align-items:center; gap:8px; background:#F2EAD2; color:var(--ink);
+    border:1.5px solid var(--frame-l); border-bottom-width:3px; }
+  .btn.google:hover{ background:#F7F1DE; filter:none; }
+  .cloud-empty{ font-family:var(--hand); font-size:18px; color:var(--muted); text-align:center; }
+
+  footer{ position:relative; z-index:2; background:linear-gradient(180deg, var(--frame) 0%, var(--frame-d) 100%);
+    color:#efe3c8; font-size:12px; line-height:1.6; text-align:center; padding:13px 20px;
+    box-shadow:inset 0 2px 0 rgba(255,248,230,.14), inset 0 8px 14px -8px rgba(0,0,0,.3); }
+  footer b{ color:#fff; }
+  footer code{ font-family:ui-monospace, Menlo, Consolas, monospace; background:rgba(0,0,0,.18); padding:1px 5px; border-radius:5px; }
+
+  @media (max-width:430px){ header{ padding-left:22px; } .sprig{ opacity:.45; } }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body data-state="idle">
+  <main class="scene" aria-label="Trem screen recorder">
+
+    <svg class="sprig" viewBox="0 0 250 250" aria-hidden="true"><g transform="translate(58,42) rotate(-26)"><path d="M0,0 L58.0,15.5 L55.6,22.6 L52.3,29.4 L48.2,35.7 L43.4,41.4 L37.9,46.5 L31.8,50.9 L25.2,54.5 L18.2,57.2 L10.9,59.0 L3.4,59.9 L-4.1,59.9 L-11.5,58.9 L-18.8,57.0 L-25.8,54.2 L-32.3,50.5 L-38.4,46.1 L-43.9,41.0 L-48.6,35.2 L-52.6,28.8 L-55.8,22.0 L-58.1,14.9 L-59.5,7.5 L-60.0,-0.0 L-59.5,-7.5 L-58.1,-14.9 L-55.8,-22.0 L-52.6,-28.8 L-48.6,-35.2 L-43.9,-41.0 L-38.4,-46.1 L-32.3,-50.5 L-25.8,-54.2 L-18.8,-57.0 L-11.5,-58.9 L-4.1,-59.9 L3.4,-59.9 L10.9,-59.0 L18.2,-57.2 L25.2,-54.5 L31.8,-50.9 L37.9,-46.5 L43.4,-41.4 L48.2,-35.7 L52.3,-29.4 L55.6,-22.6 L58.0,-15.5 Z" fill="#7B9955" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="49.0" y2="19.8"/><line x1="0" y1="0" x2="31.3" y2="42.5"/><line x1="0" y1="0" x2="4.4" y2="52.6"/><line x1="0" y1="0" x2="-23.8" y2="47.1"/><line x1="0" y1="0" x2="-45.0" y2="27.7"/><line x1="0" y1="0" x2="-52.8" y2="0.0"/><line x1="0" y1="0" x2="-45.0" y2="-27.7"/><line x1="0" y1="0" x2="-23.8" y2="-47.1"/><line x1="0" y1="0" x2="4.4" y2="-52.6"/><line x1="0" y1="0" x2="31.3" y2="-42.5"/><line x1="0" y1="0" x2="49.0" y2="-19.8"/></g></g><g transform="translate(150,36) rotate(205)"><path d="M0,0 L42.5,11.4 L40.7,16.6 L38.4,21.6 L35.4,26.2 L31.8,30.4 L27.8,34.1 L23.3,37.3 L18.4,39.9 L13.3,41.9 L8.0,43.3 L2.5,43.9 L-3.0,43.9 L-8.5,43.2 L-13.8,41.8 L-18.9,39.7 L-23.7,37.1 L-28.2,33.8 L-32.2,30.0 L-35.7,25.8 L-38.6,21.1 L-40.9,16.1 L-42.6,10.9 L-43.7,5.5 L-44.0,-0.0 L-43.7,-5.5 L-42.6,-10.9 L-40.9,-16.1 L-38.6,-21.1 L-35.7,-25.8 L-32.2,-30.0 L-28.2,-33.8 L-23.7,-37.1 L-18.9,-39.7 L-13.8,-41.8 L-8.5,-43.2 L-3.0,-43.9 L2.5,-43.9 L8.0,-43.3 L13.3,-41.9 L18.4,-39.9 L23.3,-37.3 L27.8,-34.1 L31.8,-30.4 L35.4,-26.2 L38.4,-21.6 L40.7,-16.6 L42.5,-11.4 Z" fill="#86A35F" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="35.9" y2="14.5"/><line x1="0" y1="0" x2="23.0" y2="31.2"/><line x1="0" y1="0" x2="3.2" y2="38.6"/><line x1="0" y1="0" x2="-17.5" y2="34.6"/><line x1="0" y1="0" x2="-33.0" y2="20.3"/><line x1="0" y1="0" x2="-38.7" y2="0.0"/><line x1="0" y1="0" x2="-33.0" y2="-20.3"/><line x1="0" y1="0" x2="-17.5" y2="-34.6"/><line x1="0" y1="0" x2="3.2" y2="-38.6"/><line x1="0" y1="0" x2="23.0" y2="-31.2"/><line x1="0" y1="0" x2="35.9" y2="-14.5"/></g></g><g transform="translate(40,132) rotate(118)"><path d="M0,0 L52.2,14.0 L50.0,20.4 L47.1,26.5 L43.4,32.1 L39.0,37.3 L34.1,41.9 L28.6,45.8 L22.6,49.0 L16.3,51.5 L9.8,53.1 L3.1,53.9 L-3.7,53.9 L-10.4,53.0 L-16.9,51.3 L-23.2,48.8 L-29.1,45.5 L-34.6,41.5 L-39.5,36.9 L-43.8,31.6 L-47.4,25.9 L-50.2,19.8 L-52.3,13.4 L-53.6,6.7 L-54.0,-0.0 L-53.6,-6.7 L-52.3,-13.4 L-50.2,-19.8 L-47.4,-25.9 L-43.8,-31.6 L-39.5,-36.9 L-34.6,-41.5 L-29.1,-45.5 L-23.2,-48.8 L-16.9,-51.3 L-10.4,-53.0 L-3.7,-53.9 L3.1,-53.9 L9.8,-53.1 L16.3,-51.5 L22.6,-49.0 L28.6,-45.8 L34.1,-41.9 L39.0,-37.3 L43.4,-32.1 L47.1,-26.5 L50.0,-20.4 L52.2,-14.0 Z" fill="#86A35F" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="44.1" y2="17.8"/><line x1="0" y1="0" x2="28.2" y2="38.2"/><line x1="0" y1="0" x2="4.0" y2="47.4"/><line x1="0" y1="0" x2="-21.4" y2="42.4"/><line x1="0" y1="0" x2="-40.5" y2="24.9"/><line x1="0" y1="0" x2="-47.5" y2="0.0"/><line x1="0" y1="0" x2="-40.5" y2="-24.9"/><line x1="0" y1="0" x2="-21.4" y2="-42.4"/><line x1="0" y1="0" x2="4.0" y2="-47.4"/><line x1="0" y1="0" x2="28.2" y2="-38.2"/><line x1="0" y1="0" x2="44.1" y2="-17.8"/></g></g><g transform="translate(146,124) rotate(34)"><path d="M0,0 L46.4,12.4 L44.5,18.1 L41.8,23.5 L38.6,28.6 L34.7,33.2 L30.3,37.2 L25.4,40.7 L20.1,43.6 L14.5,45.8 L8.7,47.2 L2.7,47.9 L-3.3,47.9 L-9.2,47.1 L-15.0,45.6 L-20.6,43.3 L-25.9,40.4 L-30.7,36.9 L-35.1,32.8 L-38.9,28.1 L-42.1,23.0 L-44.7,17.6 L-46.5,11.9 L-47.6,6.0 L-48.0,-0.0 L-47.6,-6.0 L-46.5,-11.9 L-44.7,-17.6 L-42.1,-23.0 L-38.9,-28.1 L-35.1,-32.8 L-30.7,-36.9 L-25.9,-40.4 L-20.6,-43.3 L-15.0,-45.6 L-9.2,-47.1 L-3.3,-47.9 L2.7,-47.9 L8.7,-47.2 L14.5,-45.8 L20.1,-43.6 L25.4,-40.7 L30.3,-37.2 L34.7,-33.2 L38.6,-28.6 L41.8,-23.5 L44.5,-18.1 L46.4,-12.4 Z" fill="#7B9955" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="39.2" y2="15.8"/><line x1="0" y1="0" x2="25.1" y2="34.0"/><line x1="0" y1="0" x2="3.5" y2="42.1"/><line x1="0" y1="0" x2="-19.0" y2="37.7"/><line x1="0" y1="0" x2="-36.0" y2="22.1"/><line x1="0" y1="0" x2="-42.2" y2="0.0"/><line x1="0" y1="0" x2="-36.0" y2="-22.1"/><line x1="0" y1="0" x2="-19.0" y2="-37.7"/><line x1="0" y1="0" x2="3.5" y2="-42.1"/><line x1="0" y1="0" x2="25.1" y2="-34.0"/><line x1="0" y1="0" x2="39.2" y2="-15.8"/></g></g><g transform="translate(200,92) rotate(210)"><path d="M0,0 L25.1,6.7 L24.1,9.8 L22.7,12.7 L20.9,15.5 L18.8,18.0 L16.4,20.2 L13.8,22.1 L10.9,23.6 L7.9,24.8 L4.7,25.6 L1.5,26.0 L-1.8,25.9 L-5.0,25.5 L-8.1,24.7 L-11.2,23.5 L-14.0,21.9 L-16.6,20.0 L-19.0,17.7 L-21.1,15.2 L-22.8,12.5 L-24.2,9.5 L-25.2,6.4 L-25.8,3.2 L-26.0,-0.0 L-25.8,-3.2 L-25.2,-6.4 L-24.2,-9.5 L-22.8,-12.5 L-21.1,-15.2 L-19.0,-17.7 L-16.6,-20.0 L-14.0,-21.9 L-11.2,-23.5 L-8.1,-24.7 L-5.0,-25.5 L-1.8,-25.9 L1.5,-26.0 L4.7,-25.6 L7.9,-24.8 L10.9,-23.6 L13.8,-22.1 L16.4,-20.2 L18.8,-18.0 L20.9,-15.5 L22.7,-12.7 L24.1,-9.8 L25.1,-6.7 Z" fill="#86A35F" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="21.2" y2="8.6"/><line x1="0" y1="0" x2="13.6" y2="18.4"/><line x1="0" y1="0" x2="1.9" y2="22.8"/><line x1="0" y1="0" x2="-10.3" y2="20.4"/><line x1="0" y1="0" x2="-19.5" y2="12.0"/><line x1="0" y1="0" x2="-22.9" y2="0.0"/><line x1="0" y1="0" x2="-19.5" y2="-12.0"/><line x1="0" y1="0" x2="-10.3" y2="-20.4"/><line x1="0" y1="0" x2="1.9" y2="-22.8"/><line x1="0" y1="0" x2="13.6" y2="-18.4"/><line x1="0" y1="0" x2="21.2" y2="-8.6"/></g></g><g transform="translate(96,204) rotate(86)"><path d="M0,0 L42.5,11.4 L40.7,16.6 L38.4,21.6 L35.4,26.2 L31.8,30.4 L27.8,34.1 L23.3,37.3 L18.4,39.9 L13.3,41.9 L8.0,43.3 L2.5,43.9 L-3.0,43.9 L-8.5,43.2 L-13.8,41.8 L-18.9,39.7 L-23.7,37.1 L-28.2,33.8 L-32.2,30.0 L-35.7,25.8 L-38.6,21.1 L-40.9,16.1 L-42.6,10.9 L-43.7,5.5 L-44.0,-0.0 L-43.7,-5.5 L-42.6,-10.9 L-40.9,-16.1 L-38.6,-21.1 L-35.7,-25.8 L-32.2,-30.0 L-28.2,-33.8 L-23.7,-37.1 L-18.9,-39.7 L-13.8,-41.8 L-8.5,-43.2 L-3.0,-43.9 L2.5,-43.9 L8.0,-43.3 L13.3,-41.9 L18.4,-39.9 L23.3,-37.3 L27.8,-34.1 L31.8,-30.4 L35.4,-26.2 L38.4,-21.6 L40.7,-16.6 L42.5,-11.4 Z" fill="#7B9955" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="35.9" y2="14.5"/><line x1="0" y1="0" x2="23.0" y2="31.2"/><line x1="0" y1="0" x2="3.2" y2="38.6"/><line x1="0" y1="0" x2="-17.5" y2="34.6"/><line x1="0" y1="0" x2="-33.0" y2="20.3"/><line x1="0" y1="0" x2="-38.7" y2="0.0"/><line x1="0" y1="0" x2="-33.0" y2="-20.3"/><line x1="0" y1="0" x2="-17.5" y2="-34.6"/><line x1="0" y1="0" x2="3.2" y2="-38.6"/><line x1="0" y1="0" x2="23.0" y2="-31.2"/><line x1="0" y1="0" x2="35.9" y2="-14.5"/></g></g><g transform="translate(174,190) rotate(300)"><path d="M0,0 L32.8,8.8 L31.5,12.8 L29.6,16.7 L27.3,20.2 L24.6,23.5 L21.5,26.4 L18.0,28.8 L14.3,30.9 L10.3,32.4 L6.2,33.4 L1.9,33.9 L-2.3,33.9 L-6.5,33.4 L-10.7,32.3 L-14.6,30.7 L-18.3,28.6 L-21.8,26.1 L-24.8,23.2 L-27.6,19.9 L-29.8,16.3 L-31.6,12.5 L-32.9,8.4 L-33.7,4.2 L-34.0,-0.0 L-33.7,-4.2 L-32.9,-8.4 L-31.6,-12.5 L-29.8,-16.3 L-27.6,-19.9 L-24.8,-23.2 L-21.8,-26.1 L-18.3,-28.6 L-14.6,-30.7 L-10.7,-32.3 L-6.5,-33.4 L-2.3,-33.9 L1.9,-33.9 L6.2,-33.4 L10.3,-32.4 L14.3,-30.9 L18.0,-28.8 L21.5,-26.4 L24.6,-23.5 L27.3,-20.2 L29.6,-16.7 L31.5,-12.8 L32.8,-8.8 Z" fill="#86A35F" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="27.7" y2="11.2"/><line x1="0" y1="0" x2="17.8" y2="24.1"/><line x1="0" y1="0" x2="2.5" y2="29.8"/><line x1="0" y1="0" x2="-13.5" y2="26.7"/><line x1="0" y1="0" x2="-25.5" y2="15.7"/><line x1="0" y1="0" x2="-29.9" y2="0.0"/><line x1="0" y1="0" x2="-25.5" y2="-15.7"/><line x1="0" y1="0" x2="-13.5" y2="-26.7"/><line x1="0" y1="0" x2="2.5" y2="-29.8"/><line x1="0" y1="0" x2="17.8" y2="-24.1"/><line x1="0" y1="0" x2="27.7" y2="-11.2"/></g></g><g transform="translate(120,94) rotate(10) scale(1.15)"><g transform="rotate(0)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(45)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(90)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(135)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(180)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(225)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(270)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(315)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(22.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(67.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(112.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(157.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(202.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(247.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(292.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(337.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><circle r="4.2" fill="#D8A94A"/><circle r="1.8" fill="#B5852E"/></g><g transform="translate(92,168) rotate(-8) scale(1.0)"><g transform="rotate(0)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(45)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(90)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(135)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(180)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(225)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(270)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(315)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.6"/></g><g transform="rotate(22.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(67.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(112.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(157.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(202.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(247.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(292.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><g transform="rotate(337.5) scale(0.62)"><path d="M0,0 C -3.1,-6 -3.1,-13 0,-16.5 C 3.1,-13 3.1,-6 0,0 Z" fill="#F7F3E8" stroke="#D8D0BA" stroke-width="0.8"/></g><circle r="4.2" fill="#D8A94A"/><circle r="1.8" fill="#B5852E"/></g><g transform="translate(186,150) rotate(250)"><path d="M0,0 L16.7,6.7 L15.8,8.7 L14.6,10.5 L13.2,12.2 L11.7,13.7 L10.0,15.0 L8.1,16.1 L6.1,16.9 L4.1,17.5 L1.9,17.9 L-0.2,18.0 L-2.4,17.8 L-4.5,17.4 L-6.5,16.8 L-8.5,15.9 L-10.3,14.7 L-12.0,13.4 L-13.5,11.9 L-14.9,10.2 L-16.0,8.3 L-16.8,6.3 L-17.5,4.3 L-17.9,2.2 L-18.0,0.0 L-17.9,-2.2 L-17.5,-4.3 L-16.8,-6.3 L-16.0,-8.3 L-14.9,-10.2 L-13.5,-11.9 L-12.0,-13.4 L-10.3,-14.7 L-8.5,-15.9 L-6.5,-16.8 L-4.5,-17.4 L-2.4,-17.8 L-0.2,-18.0 L1.9,-17.9 L4.1,-17.5 L6.1,-16.9 L8.1,-16.1 L10.0,-15.0 L11.7,-13.7 L13.2,-12.2 L14.6,-10.5 L15.8,-8.7 L16.7,-6.7 Z" fill="#86A35F" stroke="#50673A" stroke-width="2.4" stroke-linejoin="round"/><g stroke="#5C7440" stroke-width="1.3" stroke-linecap="round" opacity=".85"><line x1="0" y1="0" x2="13.9" y2="7.7"/><line x1="0" y1="0" x2="2.9" y2="15.6"/><line x1="0" y1="0" x2="-10.1" y2="12.2"/><line x1="0" y1="0" x2="-15.8" y2="0.0"/><line x1="0" y1="0" x2="-10.1" y2="-12.2"/><line x1="0" y1="0" x2="2.9" y2="-15.6"/><line x1="0" y1="0" x2="13.9" y2="-7.7"/></g></g></svg>
+
+    <header>
+      <div class="brand"><svg class="mark" viewBox="0 0 108.0 75.36" aria-hidden="true"><path d="M4.09,71.18C4.47,70.53 7.39,67.1 9.77,64.5C12.59,61.42 16.99,57.41 20.21,54.99C21.67,53.88 25.0,51.69 26.27,50.99C34.97,46.2 43.07,44.34 54.34,44.52C56.53,44.56 58.32,44.57 58.32,44.56C58.32,44.54 57.73,43.35 57.02,41.92C53.63,35.15 52.16,30.1 51.94,24.49C51.62,16.23 54.73,9.87 60.81,6.33C62.23,5.5 64.48,4.64 66.28,4.23C67.01,4.07 68.04,4.0 69.86,4.0C72.7,4.01 73.52,4.16 75.86,5.1C77.68,5.83 79.07,6.85 81.46,9.17C82.63,10.31 83.7,11.32 83.84,11.42C84.23,11.7 85.03,11.88 87.53,12.28C91.42,12.9 100.09,14.38 101.68,14.69C102.51,14.85 103.35,15.09 103.55,15.22C104.0,15.51 103.95,16.02 103.43,16.27C103.23,16.37 101.52,16.84 99.64,17.32C97.76,17.8 93.98,18.76 91.25,19.45C88.52,20.15 85.76,20.84 85.12,21.0C83.29,21.44 82.28,21.88 78.11,24.08C74.93,25.76 73.68,26.6 73.05,27.46C72.65,28.0 72.61,28.15 72.66,28.89C72.71,29.52 72.85,29.92 73.23,30.53C73.95,31.69 77.59,36.63 79.7,39.31C83.66,44.35 85.85,50.56 85.83,56.76C85.81,61.91 84.38,66.54 81.51,70.74L81.09,71.36L78.1,71.36C75.29,71.36 74.76,71.29 75.32,70.97C75.67,70.78 77.28,68.79 78.06,67.59C78.7,66.61 79.7,64.67 80.1,63.63C80.5,62.62 81.11,59.7 81.25,58.2C81.56,54.89 80.73,50.44 79.26,47.52L78.91,46.83L71.46,46.83C66.68,46.83 64.02,46.88 64.02,46.97C64.02,47.05 64.27,47.53 64.58,48.04C66.48,51.15 67.34,54.98 66.96,58.76C66.76,60.8 66.55,61.69 65.77,63.68C64.73,66.33 62.66,69.03 60.39,70.69L59.46,71.36L31.72,71.36C9.57,71.36 4.0,71.33 4.09,71.18ZM49.05,65.47C52.43,64.47 55.33,61.97 57.47,58.22C58.08,57.15 59.16,54.29 59.4,53.1C59.68,51.72 59.94,49.46 59.84,49.29C59.73,49.12 50.64,49.14 48.17,49.32C38.9,50.0 30.56,53.17 23.22,58.79C22.42,59.4 21.6,60.03 21.39,60.19C20.72,60.69 17.25,63.85 16.26,64.86L15.31,65.82L31.74,65.78C46.99,65.74 48.23,65.71 49.05,65.47ZM63.29,37.71C64.69,37.51 67.09,37.18 68.62,36.97C70.14,36.77 71.47,36.57 71.57,36.53C71.69,36.49 71.37,35.91 70.68,34.9C70.09,34.03 69.47,33.06 69.31,32.74L69.01,32.15L63.56,31.67C60.56,31.4 57.95,31.16 57.77,31.12C57.58,31.08 57.44,31.12 57.44,31.22C57.44,31.54 58.49,34.34 59.31,36.21C59.98,37.73 60.18,38.07 60.43,38.07C60.59,38.07 61.88,37.91 63.29,37.71ZM73.88,15.51C74.6,15.09 74.9,14.49 74.89,13.49C74.85,11.3 71.85,10.53 70.78,12.44C69.58,14.56 71.78,16.74 73.88,15.51Z" fill="#3A2C1C" fill-rule="evenodd"/></svg></div>
+    </header>
+
+    <section class="stage">
+      <div class="board">
+        <div class="timecode" id="timecode" aria-label="Elapsed time">00:00</div>
+        <div class="cap" id="board-cap" aria-live="polite">ready when you are</div>
+      </div>
+
+      <div class="meters" aria-label="Audio sources">
+        <div class="meter" id="meter-mic">
+          <button class="tog" id="tog-mic" aria-pressed="true">Mic</button>
+          <div class="bar" id="bar-mic" aria-hidden="true"></div>
+        </div>
+        <div class="meter" id="meter-sys">
+          <button class="tog" id="tog-sys" aria-pressed="true">System</button>
+          <div class="bar" id="bar-sys" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <p class="hint" id="hint">Pick your sources, then hit record.</p>
+    </section>
+
+    <section class="controls">
+      <div class="deck">
+        <div class="rec-wrap">
+          <button class="rec" id="rec" aria-label="Start recording"><span class="core"></span></button>
+          <div class="rec-label" id="rec-label">Record</div>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="pause" hidden>Pause</button>
+        <button class="btn" id="stop" hidden>Stop</button>
+      </div>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <video id="preview" controls playsinline></video>
+      <div class="row">
+        <button class="btn primary" id="download">Save recording</button>
+        <button class="btn" id="again">Record again</button>
+      </div>
+      <div class="share" id="share">
+
+        <div class="share-row" id="share-row">
+          <input type="password" id="share-pw" placeholder="optional password" autocomplete="new-password">
+          <button class="btn" id="share-btn">Share to cloud</button>
+        </div>
+        <div class="share-progress" id="share-progress" hidden>
+          <div class="share-bar"><div id="share-fill"></div></div>
+          <span id="share-pct">0%</span>
+        </div>
+        <div class="share-done" id="share-done" hidden>
+          <input type="text" id="share-link" readonly>
+          <button class="btn primary" id="share-copy">Copy link</button>
+        </div>
+        <div class="share-note" id="share-note"></div>
+      </div>
+    </section>
+
+    <section class="cloud" id="cloud">
+      <button class="cloud-toggle" id="cloud-toggle">&#9729; My recordings</button>
+      <div class="cloud-panel" id="cloud-panel" hidden>
+        <div class="cloud-auth" id="cloud-auth" hidden>
+          <input type="url" id="acct-server" placeholder="https://trem-cloud.you.workers.dev" autocomplete="url" spellcheck="false">
+          <input type="email" id="acct-email" placeholder="email" autocomplete="email" spellcheck="false">
+          <input type="password" id="acct-pass" placeholder="password (8+ characters)" autocomplete="current-password">
+          <input type="text" id="acct-invite" placeholder="invite code (if required)" autocomplete="off" hidden>
+          <div class="row">
+            <button class="btn primary" id="acct-signin">Sign in</button>
+            <button class="btn" id="acct-signup">Create account</button>
+          </div>
+          <button class="btn google" id="acct-google" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+            Continue with Google
+          </button>
+          <button class="btn google" id="acct-tailscale" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g fill="#8A7857"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="5" cy="19" r="2.2" opacity=".45"/><circle cx="12" cy="19" r="2.2"/><circle cx="19" cy="19" r="2.2" opacity=".45"/><circle cx="5" cy="5" r="2.2" opacity=".45"/><circle cx="12" cy="5" r="2.2" opacity=".45"/><circle cx="19" cy="5" r="2.2" opacity=".45"/></g></svg>
+            Continue with Tailscale
+          </button>
+        </div>
+        <div class="cloud-me" id="cloud-me" hidden>
+          <div class="cloud-who"><span id="me-email"></span> &middot; <span id="me-usage"></span></div>
+          <div class="cloud-list" id="cloud-list"></div>
+          <div class="row">
+            <button class="btn" id="acct-signout">Sign out</button>
+            <button class="btn" id="acct-delete">Delete account&hellip;</button>
+          </div>
+          <div class="cloud-confirm" id="cloud-confirm" hidden>
+            <input type="password" id="confirm-pass" placeholder="password to confirm" autocomplete="current-password">
+            <button class="btn danger" id="confirm-delete">Delete my account and all videos</button>
+          </div>
+        </div>
+        <div class="cloud-note" id="cloud-note"></div>
+      </div>
+    </section>
+    <footer>
+      Saves as <code>.webm</code> (<code>.mp4</code> on Safari) &mdash; plays in any browser, Slack &amp; Drive. For system/tab audio use <b>Chrome</b> or <b>Edge</b> and tick <b>Share tab audio</b> in the picker.
+    </footer>
+  </main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const body = document.body;
+  const els = {
+    timecode: $("timecode"), hint: $("hint"), boardCap: $("board-cap"),
+    rec: $("rec"), recLabel: $("rec-label"), pause: $("pause"), stop: $("stop"),
+    result: $("result"), preview: $("preview"), download: $("download"), again: $("again"),
+    togMic: $("tog-mic"), togSys: $("tog-sys"),
+    meterMic: $("meter-mic"), meterSys: $("meter-sys"),
+    barMic: $("bar-mic"), barSys: $("bar-sys"),
+  };
+  const SEGMENTS = 14;
+  function buildBar(el){
+    el.innerHTML = "";
+    for (let i = 0; i < SEGMENTS; i++){ const s = document.createElement("span"); s.className = "seg"; el.appendChild(s); }
+    return [...el.children];
+  }
+  const segMic = buildBar(els.barMic);
+  const segSys = buildBar(els.barSys);
+  let want = { mic: true, sys: true };
+  const supported = !!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+  if (!supported){
+    els.hint.innerHTML = "Screen capture isn&rsquo;t available in this browser. Open this file in desktop Chrome, Edge, or Firefox.";
+    els.rec.disabled = true; els.rec.style.opacity = ".5"; els.rec.style.cursor = "not-allowed";
+  }
+  let displayStream = null, micStream = null;
+  let countdownTimer = null, pendingAudioNote = "";
+  let cueCtx = null;
+  function cue(freq, dur, gain){
+    try {
+      if (!cueCtx) cueCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (cueCtx.state === "suspended") cueCtx.resume();
+      const t = cueCtx.currentTime;
+      const osc = cueCtx.createOscillator(), g = cueCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(gain, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g); g.connect(cueCtx.destination);
+      osc.start(t); osc.stop(t + dur + 0.03);
+    } catch {}
+  }
+  let audioCtx = null, mixDest = null;
+  let micAnalyser = null, sysAnalyser = null;
+  let recorder = null, chunks = [], blobUrl = null;
+  let rafId = null, startedAt = 0, pausedTotal = 0, pausedAt = 0, tickId = null;
+  const BASE_TITLE = document.title;
+  function setTitle(t){ document.title = t ? t + " \u00B7 Trem" : BASE_TITLE; }
+  function setState(s){
+    body.dataset.state = s;
+    if (s === "recording") setTitle("\u25CF Rec");
+    else if (s === "paused") setTitle("\u275A\u275A Paused");
+    else if (s !== "countdown") setTitle("");
+    const caps = { idle:"ready when you are", countdown:"starting in\u2026", recording:"rolling\u2026", paused:"paused", done:"nice one" };
+    if (els.boardCap) els.boardCap.textContent = caps[s] || "";
+  }
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function renderTime(ms){
+    const t = Math.max(0, ms) / 1000;
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = Math.floor(t % 60);
+    const main = h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+    els.timecode.textContent = main;
+  }
+  function startClock(){
+    startedAt = performance.now(); pausedTotal = 0;
+    cancelAnimationFrame(tickId);
+    const loop = () => {
+      if (body.dataset.state === "recording"){ renderTime(performance.now() - startedAt - pausedTotal); }
+      tickId = requestAnimationFrame(loop);
+    };
+    tickId = requestAnimationFrame(loop);
+  }
+  function bindToggle(btn, key, meterEl){
+    btn.addEventListener("click", () => {
+      if (body.dataset.state !== "idle" && body.dataset.state !== "done") return;
+      want[key] = !want[key];
+      btn.setAttribute("aria-pressed", String(want[key]));
+      meterEl.style.opacity = want[key] ? "1" : ".55";
+    });
+  }
+  bindToggle(els.togMic, "mic", els.meterMic);
+  bindToggle(els.togSys, "sys", els.meterSys);
+  let meterBuf = null;
+  function paintMeter(analyser, segs, active){
+    if (!analyser || !active){ segs.forEach(s => s.style.background = ""); return; }
+    if (!meterBuf || meterBuf.length !== analyser.fftSize) meterBuf = new Uint8Array(analyser.fftSize);
+    const buf = meterBuf;
+    analyser.getByteTimeDomainData(buf);
+    let peak = 0;
+    for (let i = 0; i < buf.length; i++){ const v = Math.abs(buf[i] - 128) / 128; if (v > peak) peak = v; }
+    const lit = Math.round(Math.min(1, peak * 1.8) * SEGMENTS);
+    for (let i = 0; i < SEGMENTS; i++){
+      if (i < lit){ const frac = i / SEGMENTS; segs[i].style.background = frac > 0.85 ? "var(--clip)" : frac > 0.62 ? "var(--mid)" : "var(--lo)"; }
+      else { segs[i].style.background = ""; }
+    }
+  }
+  function startMeters(){
+    els.meterMic.classList.toggle("live", !!micAnalyser);
+    els.meterSys.classList.toggle("live", !!sysAnalyser);
+    const loop = () => {
+      const rec = body.dataset.state === "recording";
+      paintMeter(micAnalyser, segMic, rec); paintMeter(sysAnalyser, segSys, rec);
+      rafId = requestAnimationFrame(loop);
+    };
+    rafId = requestAnimationFrame(loop);
+  }
+  function stopMeters(){
+    cancelAnimationFrame(rafId); rafId = null;
+    els.meterMic.classList.remove("live"); els.meterSys.classList.remove("live");
+    segMic.concat(segSys).forEach(s => s.style.background = "");
+  }
+  function pickMime(){
+    const opts = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+    return opts.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+  }
+  async function start(){
+    els.hint.textContent = "Choose what to share in the picker\u2026";
+    try {
+      displayStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: want.sys });
+    } catch (err){ handleCaptureError(err); return; }
+    micStream = null;
+    if (want.mic){
+      try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true } }); }
+      catch { els.hint.textContent = "Couldn\u2019t open the mic \u2014 recording screen" + (want.sys ? " + system audio." : " only."); }
+    }
+    const tracks = [...displayStream.getVideoTracks()];
+    const sysAudio = displayStream.getAudioTracks();
+    const haveAnyAudio = (want.sys && sysAudio.length) || micStream;
+    if (haveAnyAudio){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      mixDest = audioCtx.createMediaStreamDestination();
+      if (want.sys && sysAudio.length){
+        const src = audioCtx.createMediaStreamSource(new MediaStream(sysAudio));
+        sysAnalyser = audioCtx.createAnalyser(); sysAnalyser.fftSize = 512;
+        src.connect(mixDest); src.connect(sysAnalyser);
+      }
+      if (micStream){
+        const src = audioCtx.createMediaStreamSource(micStream);
+        micAnalyser = audioCtx.createAnalyser(); micAnalyser.fftSize = 512;
+        src.connect(mixDest); src.connect(micAnalyser);
+      }
+      tracks.push(...mixDest.stream.getAudioTracks());
+    }
+    pendingAudioNote = (want.sys && !sysAudio.length)
+      ? "No system audio came through \u2014 you may not have ticked <b>Share tab audio</b>. Screen + mic only."
+      : "";
+    const combined = new MediaStream(tracks);
+    const mimeType = pickMime();
+    chunks = [];
+    try {
+      recorder = new MediaRecorder(combined, mimeType ? { mimeType } : undefined);
+    } catch (err){
+      [displayStream, micStream].forEach(s => s && s.getTracks().forEach(t => t.stop()));
+      if (audioCtx && audioCtx.state !== "closed") audioCtx.close();
+      setState("idle");
+      els.hint.textContent = "This browser can\u2019t record this stream (" + ((err && err.name) || "error") + "). Try Chrome or Edge.";
+      return;
+    }
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = finalize;
+    const vTrack = displayStream.getVideoTracks()[0];
+    if (vTrack) vTrack.addEventListener("ended", () => {
+      if (body.dataset.state === "countdown"){ cancelCountdown("Screen share ended."); return; }
+      if (recorder && recorder.state !== "inactive") stop();
+    });
+    runCountdown();
+  }
+
+  function runCountdown(){
+    setState("countdown");
+    if (els.boardCap) els.boardCap.textContent = "starting in\u2026";
+    els.hint.textContent = "Click the button again to cancel.";
+    els.recLabel.textContent = "Cancel";
+    els.rec.setAttribute("aria-label", "Cancel countdown");
+    let n = 3;
+    const showTick = () => {
+      els.timecode.textContent = "00:0" + n;
+      setTitle(n + "\u2026");
+      cue(660, 0.10, 0.05);
+      els.timecode.classList.remove("tick");
+      void els.timecode.offsetWidth; // restart the animation
+      els.timecode.classList.add("tick");
+    };
+    showTick();
+    const step = () => {
+      n -= 1;
+      if (n > 0){ showTick(); countdownTimer = setTimeout(step, 1000); }
+      else { countdownTimer = null; beginRecording(); }
+    };
+    countdownTimer = setTimeout(step, 1000);
+  }
+
+  function cancelCountdown(msg){
+    if (countdownTimer){ clearTimeout(countdownTimer); countdownTimer = null; }
+    [displayStream, micStream].forEach(s => s && s.getTracks().forEach(t => t.stop()));
+    if (audioCtx && audioCtx.state !== "closed") audioCtx.close();
+    micAnalyser = sysAnalyser = null;
+    recorder = null;
+    els.timecode.classList.remove("tick");
+    setState("idle"); renderTime(0);
+    els.recLabel.textContent = "Record";
+    els.rec.setAttribute("aria-label", "Start recording");
+    els.hint.textContent = msg || "Cancelled. Ready when you are.";
+  }
+
+  function beginRecording(){
+    els.timecode.classList.remove("tick");
+    cue(880, 0.16, 0.05);
+    recorder.start(200);
+    setState("recording");
+    if (pendingAudioNote){ els.hint.innerHTML = pendingAudioNote; }
+    else { els.hint.textContent = "Recording. Tap stop when you\u2019re done."; }
+    pendingAudioNote = "";
+    els.recLabel.textContent = "Stop";
+    els.rec.setAttribute("aria-label", "Stop recording");
+    els.pause.hidden = false; els.stop.hidden = false;
+    startClock(); startMeters();
+  }
+  function handleCaptureError(err){
+    setState("idle");
+    const name = err && err.name;
+    if (name === "NotAllowedError" && /disallowed|permissions policy/i.test(err.message || "")){
+      els.hint.textContent = "This page is embedded somewhere that blocks screen capture \u2014 open trem.html directly in its own tab.";
+    } else if (name === "NotAllowedError"){ els.hint.textContent = "Screen share was cancelled. Ready when you are."; }
+    else { els.hint.textContent = "Couldn\u2019t start capture: " + (err && err.message ? err.message : "unknown error"); }
+  }
+  function pauseResume(){
+    if (!recorder) return;
+    if (recorder.state === "recording"){ recorder.pause(); pausedAt = performance.now(); setState("paused"); els.pause.textContent = "Resume"; }
+    else if (recorder.state === "paused"){ pausedTotal += performance.now() - pausedAt; recorder.resume(); setState("recording"); els.pause.textContent = "Pause"; }
+  }
+  function stop(){
+    if (recorder && recorder.state !== "inactive") recorder.stop();
+    [displayStream, micStream].forEach(s => s && s.getTracks().forEach(t => t.stop()));
+    cancelAnimationFrame(tickId); stopMeters();
+    if (audioCtx && audioCtx.state !== "closed") audioCtx.close();
+  }
+  function finalize(){
+    setState("done");
+    const type = recorder.mimeType || "video/webm";
+    const blob = new Blob(chunks, { type });
+    lastBlob = blob;
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(blob);
+    els.preview.src = blobUrl; els.preview.style.display = "block";
+    els.result.hidden = false;
+    els.pause.hidden = true; els.stop.hidden = true;
+    els.recLabel.textContent = "Record";
+    els.rec.setAttribute("aria-label", "Start recording");
+    els.pause.textContent = "Pause";
+    els.hint.textContent = "Saved. Download it, or record another.";
+    const stamp = new Date().toISOString().slice(0,19).replace(/[:T]/g, "-");
+    const ext = /mp4/.test(type) ? "mp4" : /webm/.test(type) ? "webm" : "video";
+    els.download.textContent = "Save recording";
+    els.download.onclick = () => { const a = document.createElement("a"); a.href = blobUrl; a.download = `trem-${stamp}.${ext}`; a.click(); };
+    micAnalyser = sysAnalyser = null;
+  }
+  function reset(){
+    shareReset(); lastBlob = null;
+    els.result.hidden = true; els.preview.removeAttribute("src");
+    els.again.hidden = false;
+    setState("idle"); renderTime(0);
+    els.hint.textContent = "Pick your sources, then hit record.";
+  }
+  els.rec.addEventListener("click", () => {
+    const s = body.dataset.state;
+    if (s === "idle" || s === "done"){ if (s === "done") reset(); start(); }
+    else if (s === "countdown"){ cancelCountdown(); }
+    else if (s === "recording" || s === "paused"){ stop(); }
+  });
+  els.pause.addEventListener("click", pauseResume);
+  els.stop.addEventListener("click", stop);
+  els.again.addEventListener("click", () => { reset(); });
+  document.addEventListener("keydown", e => {
+    if (e.code !== "Space") return;
+    const tag = e.target.tagName;
+    if (tag === "BUTTON" || tag === "VIDEO" || tag === "INPUT" || tag === "TEXTAREA") return;
+    e.preventDefault(); els.rec.click();
+  });
+  // ---------------- cloud accounts + sharing ----------------
+  const sh = {
+    row: $("share-row"), pw: $("share-pw"), btn: $("share-btn"),
+    prog: $("share-progress"), fill: $("share-fill"), pct: $("share-pct"),
+    done: $("share-done"), link: $("share-link"), copy: $("share-copy"), note: $("share-note"),
+  };
+  const cl = {
+    toggle: $("cloud-toggle"), panel: $("cloud-panel"), auth: $("cloud-auth"), me: $("cloud-me"),
+    server: $("acct-server"), email: $("acct-email"), pass: $("acct-pass"), invite: $("acct-invite"),
+    signin: $("acct-signin"), signup: $("acct-signup"), signout: $("acct-signout"),
+    del: $("acct-delete"), confirm: $("cloud-confirm"), confirmPass: $("confirm-pass"),
+    confirmBtn: $("confirm-delete"), whoEmail: $("me-email"), whoUsage: $("me-usage"),
+    list: $("cloud-list"), note: $("cloud-note"),
+  };
+  let lastBlob = null, shareBusy = false;
+
+  function acctLoad(){ try { return JSON.parse(localStorage.getItem("tremAcct") || "null") || {}; } catch { return {}; } }
+  function acctSave(a){ try { localStorage.setItem("tremAcct", JSON.stringify(a)); } catch {} }
+  function signedIn(){ const a = acctLoad(); return a.server && a.token ? a : null; }
+
+  function note(msg, isErr){ sh.note.textContent = msg || ""; sh.note.classList.toggle("err", !!isErr); }
+  function cnote(msg, isErr){ cl.note.textContent = msg || ""; cl.note.classList.toggle("err", !!isErr); }
+  const fmtBytes = (n) => !n ? "0 KB" : n > 1e9 ? (n/1e9).toFixed(1)+" GB" : n > 1e6 ? (n/1e6).toFixed(1)+" MB" : Math.max(1, Math.round(n/1e3))+" KB";
+
+  function shareReset(){
+    sh.row.hidden = false; sh.prog.hidden = true; sh.done.hidden = true;
+    sh.fill.style.width = "0%"; sh.pct.textContent = "0%"; sh.pw.value = "";
+    note(""); shareBusy = false;
+  }
+
+  async function api(method, pathname, body, auth){
+    const a = auth || signedIn();
+    const headers = { "Content-Type": "application/json" };
+    if (a && a.token) headers["Authorization"] = "Bearer " + a.token;
+    const server = (a && a.server || cl.server.value.trim()).replace(/\/+$/, "");
+    const r = await fetch(server + pathname, { method, headers, body: body ? JSON.stringify(body) : undefined });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && a && a.token){ const s = acctLoad(); delete s.token; acctSave(s); refreshCloudUI(); }
+    if (!r.ok) throw new Error(data.error || (method + " " + pathname + " failed (" + r.status + ")"));
+    return data;
+  }
+
+  let meHasPassword = true;
+  function refreshCloudUI(){
+    const a = signedIn();
+    cl.auth.hidden = !!a; cl.me.hidden = !a; cl.confirm.hidden = true;
+    if (a){ cl.whoEmail.textContent = a.email || "signed in"; loadVideos(); }
+  }
+
+  async function loadVideos(){
+    try {
+      const me = await api("GET", "/api/me");
+      meHasPassword = me.hasPassword !== false;
+      cl.confirmPass.type = meHasPassword ? "password" : "email";
+      cl.confirmPass.placeholder = meHasPassword ? "password to confirm" : "type your email to confirm";
+      cl.whoUsage.textContent = fmtBytes(me.usedBytes) + " of " + fmtBytes(me.quota);
+      const { videos } = await api("GET", "/api/videos");
+      cl.list.innerHTML = "";
+      if (!videos.length){
+        const p = document.createElement("div"); p.className = "cloud-empty";
+        p.textContent = "No recordings in the cloud yet."; cl.list.appendChild(p); return;
+      }
+      for (const v of videos){
+        const row = document.createElement("div"); row.className = "vid";
+        const name = document.createElement("span"); name.className = "vname";
+        name.textContent = (v.protected ? "\uD83D\uDD12 " : "") + v.name;
+        const meta = document.createElement("span"); meta.className = "vmeta";
+        meta.textContent = new Date(v.created).toLocaleDateString() + " \u00B7 " + fmtBytes(v.size);
+        const copy = document.createElement("button"); copy.textContent = "Copy link";
+        copy.onclick = async () => {
+          try { await navigator.clipboard.writeText(v.shareUrl); } catch {}
+          copy.textContent = "Copied!"; setTimeout(() => copy.textContent = "Copy link", 1400);
+        };
+        const del = document.createElement("button"); del.textContent = "Delete";
+        del.onclick = async () => {
+          if (del.textContent === "Delete"){ del.textContent = "Sure?"; setTimeout(() => del.textContent = "Delete", 2500); return; }
+          try { await api("DELETE", "/api/video/" + v.id); row.remove(); loadVideos(); }
+          catch (e){ cnote(String(e.message || e), true); }
+        };
+        row.append(name, meta, copy, del); cl.list.appendChild(row);
+      }
+    } catch (e){ cnote(String(e.message || e), true); }
+  }
+
+  async function doAuth(kind){
+    const server = cl.server.value.trim();
+    if (!/^https?:\/\//.test(server)){ cnote("Enter your Trem Cloud server URL first.", true); return; }
+    const email = cl.email.value.trim(), password = cl.pass.value;
+    if (!email || !password){ cnote("Email and password, please.", true); return; }
+    cnote(kind === "signup" ? "Creating account\u2026" : "Signing in\u2026");
+    try {
+      const body = { email, password };
+      if (kind === "signup" && !cl.invite.hidden) body.invite = cl.invite.value.trim();
+      const r = await api("POST", "/api/" + (kind === "signup" ? "signup" : "login"), body, { server });
+      acctSave({ server, token: r.token, email: r.email });
+      cl.pass.value = ""; cnote(kind === "signup" ? "Account created." : "Signed in.");
+      refreshCloudUI();
+    } catch (e){
+      const msg = String(e.message || e);
+      if (/invite code/i.test(msg)){ cl.invite.hidden = false; cnote("This server needs an invite code \u2014 enter it and try again.", true); }
+      else cnote(msg, true);
+    }
+  }
+  cl.google = $("acct-google");
+  cl.tailscale = $("acct-tailscale");
+  let pollTimer = null;
+
+  cl.tailscale.addEventListener("click", async () => {
+    const server = cl.server.value.trim().replace(/\/+$/, "");
+    if (!/^https?:\/\//.test(server)){ cnote("Enter your Trem Cloud server URL first.", true); return; }
+    cnote("Signing in with your Tailscale identity\u2026");
+    try {
+      const r = await api("POST", "/api/tailscale-login", {}, { server });
+      acctSave({ server, token: r.token, email: r.email });
+      cnote("Signed in as " + r.email + " via Tailscale.");
+      refreshCloudUI();
+    } catch (e){ cnote(String(e.message || e), true); }
+  });
+
+  async function probeConfig(){
+    const server = (signedIn() || {}).server || cl.server.value.trim();
+    if (!/^https?:\/\//.test(server)) return;
+    try {
+      const r = await fetch(server.replace(/\/+$/, "") + "/api/config");
+      const c = await r.json();
+      cl.google.hidden = !c.googleSSO;
+      cl.tailscale.hidden = !c.tailscale;
+      if (c.inviteRequired) cl.invite.hidden = false;
+    } catch {}
+  }
+  cl.server.addEventListener("change", probeConfig);
+
+  cl.google.addEventListener("click", () => {
+    const server = cl.server.value.trim().replace(/\/+$/, "");
+    if (!/^https?:\/\//.test(server)){ cnote("Enter your Trem Cloud server URL first.", true); return; }
+    const h = b64uRand();
+    const invite = cl.invite.hidden ? "" : encodeURIComponent(cl.invite.value.trim());
+    const w = window.open(server + "/auth/google/start?h=" + h + "&invite=" + invite,
+      "trem-google", "width=480,height=640");
+    if (!w){ cnote("Your browser blocked the popup \u2014 allow popups for this page and try again.", true); return; }
+    cnote("Finish signing in with Google in the popup\u2026");
+    const began = Date.now();
+    clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      if (Date.now() - began > 120000){ clearInterval(pollTimer); cnote("Google sign-in timed out \u2014 try again.", true); return; }
+      try {
+        const r = await fetch(server + "/auth/google/poll?h=" + h);
+        const d = await r.json();
+        if (d.token){
+          clearInterval(pollTimer);
+          acctSave({ server, token: d.token, email: d.email });
+          cnote("Signed in with Google.");
+          try { w.close(); } catch {}
+          refreshCloudUI();
+        }
+      } catch {}
+    }, 1500);
+  });
+
+  function b64uRand(){
+    const a = crypto.getRandomValues(new Uint8Array(24));
+    return btoa(String.fromCharCode(...a)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  cl.signin.addEventListener("click", () => doAuth("login"));
+  cl.signup.addEventListener("click", () => doAuth("signup"));
+  cl.toggle.addEventListener("click", () => { cl.panel.hidden = !cl.panel.hidden; if (!cl.panel.hidden){ refreshCloudUI(); probeConfig(); } });
+  cl.signout.addEventListener("click", () => { const a = acctLoad(); delete a.token; acctSave(a); cnote("Signed out."); refreshCloudUI(); });
+  cl.del.addEventListener("click", () => { cl.confirm.hidden = !cl.confirm.hidden; });
+  cl.confirmBtn.addEventListener("click", async () => {
+    try {
+      await api("DELETE", "/api/me", meHasPassword
+        ? { password: cl.confirmPass.value }
+        : { confirm: cl.confirmPass.value });
+      acctSave({ server: acctLoad().server });
+      cnote("Account and all recordings deleted.");
+      cl.confirmPass.value = ""; refreshCloudUI();
+    } catch (e){ cnote(String(e.message || e), true); }
+  });
+
+  sh.btn.addEventListener("click", async () => {
+    if (shareBusy) return;
+    const a = signedIn();
+    if (!a){
+      cl.panel.hidden = false; refreshCloudUI();
+      note("Sign in below first, then share.", true);
+      cl.panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      return;
+    }
+    if (!lastBlob){ note("Nothing recorded yet.", true); return; }
+    if (!lastBlob.size){ note("That recording came out empty \u2014 try recording again.", true); return; }
+    shareBusy = true;
+    sh.row.hidden = true; sh.prog.hidden = false; note("Uploading\u2026");
+    try {
+      const made = await api("POST", "/api/create", {
+        size: lastBlob.size, type: lastBlob.type || "video/webm",
+        name: "Trem recording " + new Date().toLocaleDateString(),
+        password: sh.pw.value || undefined,
+      });
+      await new Promise((resolve, reject) => {
+        const x = new XMLHttpRequest();
+        x.open("PUT", made.uploadUrl);
+        x.setRequestHeader("Authorization", "Bearer " + a.token);
+        x.upload.onprogress = (e) => { if (e.lengthComputable){ const p = Math.round(e.loaded/e.total*100); sh.fill.style.width = p+"%"; sh.pct.textContent = p+"%"; } };
+        x.onload = () => x.status >= 200 && x.status < 300 ? resolve() : reject(new Error("upload failed (" + x.status + ")"));
+        x.onerror = () => reject(new Error("network error during upload"));
+        x.send(lastBlob);
+      });
+      sh.prog.hidden = true; sh.done.hidden = false;
+      sh.link.value = made.shareUrl;
+      note(sh.pw.value ? "Shared \u2014 viewers will need the password." : "Shared \u2014 anyone with the link can watch.");
+      if (!cl.panel.hidden) loadVideos();
+    } catch (e){
+      sh.prog.hidden = true; sh.row.hidden = false;
+      note(String(e && e.message || e), true);
+      if (!signedIn()){ cl.panel.hidden = false; refreshCloudUI(); }
+    } finally { shareBusy = false; }
+  });
+  refreshCloudUI();
+
+  sh.copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(sh.link.value); sh.copy.textContent = "Copied!"; }
+    catch { sh.link.select(); document.execCommand("copy"); sh.copy.textContent = "Copied!"; }
+    setTimeout(() => sh.copy.textContent = "Copy link", 1500);
+  });
+
+  window.addEventListener("beforeunload", e => {
+    if (body.dataset.state === "recording" || body.dataset.state === "paused"){ e.preventDefault(); e.returnValue = ""; }
+  });
+  renderTime(0);
+})();
+</script>
+</body>
+</html>

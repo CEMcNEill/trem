@@ -1,0 +1,20 @@
+name = "trem-cloud"
+main = "worker.js"
+compatibility_date = "2026-06-01"
+
+# R2 bucket for video bytes
+[[r2_buckets]]
+binding = "TREM_BUCKET"
+bucket_name = "trem-videos"
+
+# KV for video metadata + access keys
+[[kv_namespaces]]
+binding = "TREM_KV"
+id = "REPLACE_WITH_KV_ID"   # wrangler kv namespace create TREM_KV
+
+[vars]
+MAX_BYTES = "524288000"      # 500 MB cap per video
+
+# Secrets (set with: wrangler secret put ADMIN_SECRET / TOKEN_SECRET)
+#   ADMIN_SECRET  - lets you mint access keys
+#   TOKEN_SECRET  - signs playback tokens for password-protected videos
