@@ -158,6 +158,13 @@
   .cloud-toggle{ font-family:var(--hand); font-size:19px; color:var(--muted); background:none; border:none; cursor:pointer; padding:4px 10px; }
   .cloud-toggle:hover{ color:var(--frame-d); }
   .cloud-toggle:focus-visible{ outline:2.5px solid var(--focus); outline-offset:2px; border-radius:6px; }
+  .bmrow{ display:flex; flex-direction:column; align-items:center; gap:3px; margin-top:-4px; }
+  .bm{ font-family:var(--sans); font-weight:700; font-size:12px; color:var(--frame-d);
+    background:#F2EAD2; border:1.5px dashed var(--frame-l); border-radius:9px;
+    padding:6px 12px; text-decoration:none; cursor:grab; }
+  .bm:active{ cursor:grabbing; }
+  .bmnote{ font-family:var(--hand); font-size:16px; color:var(--muted); text-align:center; }
+  .bmnote b{ color:var(--frame-d); }
   .cloud-panel{ width:100%; display:flex; flex-direction:column; gap:12px; align-items:center;
     background:rgba(255,248,230,.4); border:1px solid rgba(94,72,44,.25); border-radius:14px; padding:16px; }
   .cloud-auth, .cloud-me, .cloud-confirm{ display:flex; flex-direction:column; gap:10px; align-items:center; width:100%; }
@@ -260,6 +267,10 @@
 
     <section class="cloud" id="cloud">
       <button class="cloud-toggle" id="cloud-toggle">&#9729; My recordings</button>
+      <div class="bmrow">
+        <a class="bm" draggable="true" href="javascript:(function(){var w=window,d=document;if(w.__tremCur){w.__tremCur();return}var h=d.createElement('div');h.style.cssText='position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border:3px solid rgba(176,98,60,.9);border-radius:50%;box-shadow:0 0 0 6px rgba(176,98,60,.22),0 0 18px rgba(176,98,60,.45);pointer-events:none;z-index:2147483647;display:none';d.documentElement.appendChild(h);var x=0,y=0;function set(e){x=e.clientX!==undefined?e.clientX:x;y=e.clientY!==undefined?e.clientY:y;var a=e.ctrlKey&amp;&amp;e.shiftKey;h.style.display=a?'block':'none';h.style.transform='translate('+x+'px,'+y+'px)'}function clk(e){if(!(e.ctrlKey&amp;&amp;e.shiftKey))return;var r=d.createElement('div');r.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(176,98,60,.55);pointer-events:none;z-index:2147483647;transition:all .45s ease-out';d.documentElement.appendChild(r);requestAnimationFrame(function(){r.style.width='72px';r.style.height='72px';r.style.margin='-36px 0 0 -36px';r.style.opacity='0'});setTimeout(function(){r.remove()},520)}function off(){h.style.display='none'}w.addEventListener('mousemove',set,true);w.addEventListener('keydown',set,true);w.addEventListener('keyup',set,true);w.addEventListener('mousedown',clk,true);w.addEventListener('blur',off);w.__tremCur=function(){w.removeEventListener('mousemove',set,true);w.removeEventListener('keydown',set,true);w.removeEventListener('keyup',set,true);w.removeEventListener('mousedown',clk,true);w.removeEventListener('blur',off);h.remove();delete w.__tremCur}})()">&#128433; Trem Cursor</a>
+        <span class="bmnote">drag to your bookmarks bar &middot; click it on any page &middot; hold <b>Ctrl+Shift</b> to spotlight your cursor</span>
+      </div>
       <div class="cloud-panel" id="cloud-panel" hidden>
         <div class="cloud-auth" id="cloud-auth" hidden>
           <input type="url" id="acct-server" placeholder="https://trem-cloud.you.workers.dev" autocomplete="url" spellcheck="false">
@@ -329,6 +340,82 @@
   let displayStream = null, micStream = null;
   let countdownTimer = null, pendingAudioNote = "";
   let cueCtx = null;
+  // ---------------- floating controller popup ----------------
+  let ctrlWin = null, ctrlEls = null, ctrlHinted = false;
+  function openController(){
+    if (ctrlWin && !ctrlWin.closed){ syncCtrl(); return; }
+    try { ctrlWin = window.open("", "tremctl", "width=330,height=232,popup=yes"); } catch { ctrlWin = null; }
+    if (!ctrlWin){
+      if (!ctrlHinted){ ctrlHinted = true;
+        els.hint.innerHTML = "Popup blocked \u2014 allow popups here to get the <b>floating controls</b> window."; }
+      return;
+    }
+    const d = ctrlWin.document;
+    d.open();
+    d.write(`<!doctype html><html><head><meta charset="utf-8"><title>Trem \u00B7 controls</title><style>
+      html,body{ margin:0; height:100%; }
+      body{ background:linear-gradient(180deg,#EADEC4,#E0D2B2); font-family:system-ui,-apple-system,sans-serif;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+            padding:14px; box-sizing:border-box; user-select:none; }
+      .tc{ font-family:Georgia,serif; font-weight:600; font-size:44px; line-height:1; color:#43372A;
+           font-variant-numeric:tabular-nums; }
+      .cap{ font-size:13px; color:#8A7857; min-height:16px; display:flex; align-items:center; gap:7px; }
+      .dot{ width:9px; height:9px; border-radius:50%; background:#9C7A48; }
+      body[data-state="recording"] .dot{ background:#B0623C; animation:pp 1.5s ease-in-out infinite; }
+      body[data-state="paused"] .dot{ background:#C29A55; }
+      @keyframes pp{ 0%,100%{ box-shadow:0 0 0 0 rgba(176,98,60,.55);} 50%{ box-shadow:0 0 0 6px rgba(176,98,60,0);} }
+      .meters{ width:100%; max-width:230px; display:flex; flex-direction:column; gap:5px; }
+      .m{ display:flex; align-items:center; gap:8px; font-size:10px; color:#8A7857;
+          letter-spacing:.08em; text-transform:uppercase; }
+      .bar{ flex:1; height:7px; border-radius:99px; background:#D8C6A0; overflow:hidden; }
+      .bar i{ display:block; height:100%; width:0%; border-radius:99px;
+              background:linear-gradient(90deg,#8C8557,#C29A55 70%,#B0623C); transition:width .07s linear; }
+      .row{ display:flex; gap:8px; }
+      button{ font:600 12.5px system-ui; color:#f3e9d2; background:linear-gradient(180deg,#9C7A48,#7A5E3A);
+              border:0; border-bottom:3px solid #5E482C; border-radius:9px; padding:9px 16px; cursor:pointer; }
+      button:active{ transform:translateY(1px); border-bottom-width:1px; }
+      button.stop{ background:linear-gradient(180deg,#c96f4a,#B0623C); border-bottom-color:#8F4C2C; }
+    </style></head><body data-state="idle">
+      <div class="tc" id="tc">00:00</div>
+      <div class="cap"><span class="dot"></span><span id="cap">getting ready\u2026</span></div>
+      <div class="meters">
+        <div class="m">mic<div class="bar"><i id="bm"></i></div></div>
+        <div class="m">sys<div class="bar"><i id="bs"></i></div></div>
+      </div>
+      <div class="row"><button id="cp">Pause</button><button id="cs" class="stop">Stop</button></div>
+    </body></html>`);
+    d.close();
+    ctrlEls = { body: d.body, tc: d.getElementById("tc"), cap: d.getElementById("cap"),
+                mic: d.getElementById("bm"), sys: d.getElementById("bs"),
+                pause: d.getElementById("cp"), stopBtn: d.getElementById("cs") };
+    ctrlEls.pause.addEventListener("click", () => { pauseResume(); });
+    ctrlEls.stopBtn.addEventListener("click", () => {
+      if (body.dataset.state === "countdown") cancelCountdown(); else stop();
+    });
+    syncCtrl();
+  }
+  function ctrlAlive(){ return ctrlWin && !ctrlWin.closed && ctrlEls; }
+  function syncCtrl(){
+    if (!ctrlAlive()) return;
+    const s = body.dataset.state;
+    ctrlEls.body.dataset.state = s;
+    ctrlEls.tc.textContent = els.timecode.textContent;
+    ctrlEls.cap.textContent = (els.boardCap && els.boardCap.textContent) || "";
+    ctrlEls.pause.textContent = els.pause.textContent;
+    ctrlEls.pause.style.display = (s === "recording" || s === "paused") ? "" : "none";
+    ctrlEls.stopBtn.style.display = (s === "recording" || s === "paused" || s === "countdown") ? "" : "none";
+    ctrlEls.stopBtn.textContent = s === "countdown" ? "Cancel" : "Stop";
+  }
+  function ctrlLevels(mic, sys){
+    if (!ctrlAlive()) return;
+    ctrlEls.mic.style.width = Math.round(Math.min(1, mic * 1.8) * 100) + "%";
+    ctrlEls.sys.style.width = Math.round(Math.min(1, sys * 1.8) * 100) + "%";
+  }
+  function closeController(){
+    try { if (ctrlWin && !ctrlWin.closed) ctrlWin.close(); } catch {}
+    ctrlWin = null; ctrlEls = null;
+  }
+  window.addEventListener("beforeunload", () => closeController());
   function cue(freq, dur, gain){
     try {
       if (!cueCtx) cueCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -356,6 +443,7 @@
     else if (s !== "countdown") setTitle("");
     const caps = { idle:"ready when you are", countdown:"starting in\u2026", recording:"rolling\u2026", paused:"paused", done:"nice one" };
     if (els.boardCap) els.boardCap.textContent = caps[s] || "";
+    syncCtrl();
   }
   function pad(n){ return String(n).padStart(2, "0"); }
   function renderTime(ms){
@@ -363,6 +451,7 @@
     const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = Math.floor(t % 60);
     const main = h > 0 ? `${pad(h)}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
     els.timecode.textContent = main;
+    if (ctrlAlive() && ctrlEls.tc.textContent !== main) ctrlEls.tc.textContent = main;
   }
   function startClock(){
     startedAt = performance.now(); pausedTotal = 0;
@@ -385,7 +474,7 @@
   bindToggle(els.togSys, "sys", els.meterSys);
   let meterBuf = null;
   function paintMeter(analyser, segs, active){
-    if (!analyser || !active){ segs.forEach(s => s.style.background = ""); return; }
+    if (!analyser || !active){ segs.forEach(s => s.style.background = ""); return 0; }
     if (!meterBuf || meterBuf.length !== analyser.fftSize) meterBuf = new Uint8Array(analyser.fftSize);
     const buf = meterBuf;
     analyser.getByteTimeDomainData(buf);
@@ -396,13 +485,16 @@
       if (i < lit){ const frac = i / SEGMENTS; segs[i].style.background = frac > 0.85 ? "var(--clip)" : frac > 0.62 ? "var(--mid)" : "var(--lo)"; }
       else { segs[i].style.background = ""; }
     }
+    return peak;
   }
   function startMeters(){
     els.meterMic.classList.toggle("live", !!micAnalyser);
     els.meterSys.classList.toggle("live", !!sysAnalyser);
     const loop = () => {
       const rec = body.dataset.state === "recording";
-      paintMeter(micAnalyser, segMic, rec); paintMeter(sysAnalyser, segSys, rec);
+      const mp = paintMeter(micAnalyser, segMic, rec);
+      const sp = paintMeter(sysAnalyser, segSys, rec);
+      ctrlLevels(rec ? mp : 0, rec ? sp : 0);
       rafId = requestAnimationFrame(loop);
     };
     rafId = requestAnimationFrame(loop);
@@ -418,9 +510,14 @@
   }
   async function start(){
     els.hint.textContent = "Choose what to share in the picker\u2026";
+    if (els.boardCap) els.boardCap.textContent = "choose what to share\u2026";
+    let gdm;
+    try { gdm = navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: want.sys }); }
+    catch (err){ handleCaptureError(err); return; }
+    openController();               // same tick as the picker: survives popup blockers
     try {
-      displayStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: want.sys });
-    } catch (err){ handleCaptureError(err); return; }
+      displayStream = await gdm;
+    } catch (err){ closeController(); handleCaptureError(err); return; }
     micStream = null;
     if (want.mic){
       try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation:true, noiseSuppression:true } }); }
@@ -478,6 +575,7 @@
     let n = 3;
     const showTick = () => {
       els.timecode.textContent = "00:0" + n;
+      syncCtrl();
       setTitle(n + "\u2026");
       cue(660, 0.10, 0.05);
       els.timecode.classList.remove("tick");
@@ -494,6 +592,7 @@
   }
 
   function cancelCountdown(msg){
+    closeController();
     if (countdownTimer){ clearTimeout(countdownTimer); countdownTimer = null; }
     [displayStream, micStream].forEach(s => s && s.getTracks().forEach(t => t.stop()));
     if (audioCtx && audioCtx.state !== "closed") audioCtx.close();
@@ -529,8 +628,8 @@
   }
   function pauseResume(){
     if (!recorder) return;
-    if (recorder.state === "recording"){ recorder.pause(); pausedAt = performance.now(); setState("paused"); els.pause.textContent = "Resume"; }
-    else if (recorder.state === "paused"){ pausedTotal += performance.now() - pausedAt; recorder.resume(); setState("recording"); els.pause.textContent = "Pause"; }
+    if (recorder.state === "recording"){ recorder.pause(); pausedAt = performance.now(); els.pause.textContent = "Resume"; setState("paused"); }
+    else if (recorder.state === "paused"){ pausedTotal += performance.now() - pausedAt; recorder.resume(); els.pause.textContent = "Pause"; setState("recording"); }
   }
   function stop(){
     if (recorder && recorder.state !== "inactive") recorder.stop();
@@ -539,6 +638,7 @@
     if (audioCtx && audioCtx.state !== "closed") audioCtx.close();
   }
   function finalize(){
+    closeController();
     setState("done");
     const type = recorder.mimeType || "video/webm";
     const blob = new Blob(chunks, { type });

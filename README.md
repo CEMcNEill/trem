@@ -49,6 +49,23 @@ Nothing leaves your machine unless you explicitly use the cloud features.
   (Safari), named `trem-<timestamp>.<ext>`. WebM plays in browsers, Slack,
   and Google Drive; convert if needed with
   `ffmpeg -i recording.webm recording.mp4`.
+- **Floating controls window.** When recording starts, a small controller
+  pops out (all browsers): timecode, live mic/system level bars, Pause, and
+  Stop — park it next to whatever you're demoing. It also shows the
+  countdown (with a Cancel button), closes itself when you stop, and stays
+  in lockstep with the main tab. Two notes: if your browser blocks the
+  popup, allow popups for the Trem page (recording works fine without it);
+  and if you record the **entire monitor**, the controller window is on
+  that monitor, so it appears in the take — tab and window captures don't
+  include it.
+- **Trem Cursor (bookmarklet).** A drag-to-your-bookmarks-bar chip lives
+  above the ☁ panel. Click it once on any page you're demoing, then hold
+  **Ctrl+Shift**: a soft spotlight ring follows your cursor and every click
+  pulses a ripple — release to vanish, click the bookmark again to remove
+  it. No extension, no permissions. Limits: it works on normal webpages
+  only (not browser-internal pages, the built-in PDF viewer, or native
+  apps), a few strict-CSP sites refuse bookmarklets, and after a full page
+  navigation you click it again.
 - **Guard rails:** the browser warns you before closing a tab mid-recording,
   and ending the share from the browser's own "Stop sharing" button stops
   the recording cleanly.
